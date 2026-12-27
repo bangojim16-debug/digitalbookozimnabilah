@@ -1,25 +1,28 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-<title>Buku tamu Ozim & Nabilah</title>
+<title>Buku Tamu Digital Ozim &amp; Nabilah</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#03402f">
+<meta name="theme-color" content="#003b26">
 <meta name="description" content="Minggu, 28 Maret 2027, Auditorium UINSA">
-<meta property="og:title" content="Buku tamu Ozim &amp; Nabilah">
+<meta property="og:title" content="Buku Tamu Digital Ozim &amp; Nabilah">
 <meta property="og:description" content="Minggu, 28 Maret 2027, Auditorium UINSA">
-<meta property="og:image" content="https://bangojim16-debug.github.io/ozim-nabilah/sampul.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23045c43'/%3E%3Cpath d='M8 27V15c0-5 5-6 8-11 3 5 8 6 8 11v12z' fill='%23f3d58a'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://bangojim16-debug.github.io/buku-tamu-digital-ozim-nabilah/sampul-wayang.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23003b26'/%3E%3Cpath d='M16 3C14 11 7 15 7 21c0 3 3 4 7 4v4h4v-4c4 0 7-1 7-4 0-6-7-10-9-18z' fill='%23f3d58a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="gaya.css">
 </head><body class="kunci">
-<aside id="sampul"><svg id="gapura" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="bunga" viewBox="0 545 255 255" aria-hidden="true"></svg><svg class="bunga kanan" viewBox="0 545 255 255" aria-hidden="true"></svg>
- <div class="judul"><h1>Ozim <i>&amp;</i> Nabilah</h1><p>Minggu, 28 Maret 2027<br>Auditorium UINSA</p></div></aside>
+<aside id="sampul">
+ <div class="judul"><h1>Ozim <i>&amp;</i> Nabilah</h1><p>Minggu, 28 Maret 2027<br>Auditorium UINSA</p></div>
+ <img src="wayang.webp" width="1600" height="1008" alt="Sepasang pengantin wayang bergandengan tangan di depan gunungan"></aside>
 <main>
- <section id="v-kunci"><h2>Buku tamu</h2><p>Halaman ini untuk petugas penerima tamu. Masukkan kode petugas, cukup sekali di perangkat ini.</p>
+ <section id="v-kunci"><h2>Buku Tamu Digital</h2><p>Halaman ini untuk petugas penerima tamu. Masukkan kode petugas, cukup sekali di perangkat ini.</p>
   <form id="f-kunci"><label for="kode">Kode petugas</label><input id="kode" autocomplete="off" autocapitalize="none" spellcheck="false"><p class="salah" id="k-salah" role="alert" hidden></p><button class="utama">Buka buku tamu</button></form></section>
 
  <div id="kerja" hidden>
- <nav aria-label="Halaman"><button type="button" data-v="catat" aria-current="page">Catat tamu</button><button type="button" data-v="daftar">Daftar hadir</button><button type="button" data-v="atur">Pengaturan</button><span id="status" role="status"></span></nav>
+ <div class="atas"><span id="status" role="status"></span><button type="button" id="pdf">Ekspor PDF</button></div>
+ <nav aria-label="Halaman"><button type="button" data-v="catat" aria-current="page">Catat tamu</button><button type="button" data-v="daftar">Daftar hadir</button><button type="button" data-v="atur">Pengaturan</button></nav>
 
  <section id="v-catat">
   <div id="langkah1"><h2><label for="cari">Nama tamu</label></h2>
@@ -56,5 +59,5 @@
 </main>
 <dialog id="dlg" aria-labelledby="dlg-j"><form id="f-ubah"><h2 id="dlg-j">Ubah catatan</h2><label for="u-nama">Nama tamu</label><input id="u-nama" maxlength="100" required><label for="u-kat">Kategori</label><input id="u-kat" maxlength="40" list="dk" required><datalist id="dk"></datalist><label for="u-jml">Jumlah hadir</label><input id="u-jml" type="number" min="1" max="99" required><div class="baris kiri"><button class="utama">Simpan</button><button type="button" class="tipis" id="u-batal">Batal</button></div></form></dialog>
 <div id="kabar" role="status" hidden><span></span><button type="button">Urungkan</button></div>
-<script src="data.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="pdf.js"></script><script src="app.js"></script>
 </body></html>
