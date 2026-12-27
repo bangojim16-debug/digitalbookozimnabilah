@@ -52,7 +52,7 @@ fieldset{border:0;padding:0;margin:26px 0 0}legend{font-weight:600;padding:0;mar
 #simpan{margin-top:30px}
 .baris{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}.kiri{justify-content:flex-start}
 .saring{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}.saring .pil{grid-column:1/-1;margin-bottom:16px}
-#d-lagi{margin-top:16px}#v-atur p{max-width:60ch;margin-bottom:14px}ol{padding-left:22px}li{margin:8px 0}#v-atur a{color:var(--em)}summary{cursor:pointer;font-weight:600;color:var(--em);padding:10px 0}
+#d-lagi{margin-top:16px}li{margin:8px 0}summary{cursor:pointer;font-weight:600;color:var(--em);padding:10px 0}
 dialog{border:0;border-radius:16px;padding:28px;width:min(480px,calc(100vw - 32px));color:var(--ink)}dialog::backdrop{background:#03291fcc}dialog h2{margin-bottom:16px}
 #kabar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9;background:var(--tua);color:#fff;border-radius:14px;padding:8px 10px 8px 22px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);min-height:58px;font-weight:500}
 #kabar button{flex:none;border:0;background:none;color:var(--emas);font-weight:600}
