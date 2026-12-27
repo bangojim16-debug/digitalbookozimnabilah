@@ -43,10 +43,11 @@
  <section id="v-daftar" hidden><div class="baris"><h2>Daftar hadir</h2><button type="button" class="utama" id="unduh">Unduh untuk Excel</button></div>
   <div class="saring"><div class="pil" id="tab"><label><input type="radio" name="tab" value="hadir" checked><span>Sudah hadir</span></label><label><input type="radio" name="tab" value="belum"><span>Belum hadir</span></label></div>
   <div><label for="d-cari">Cari</label><input id="d-cari" type="search" placeholder="Nama tamu"></div><div><label for="d-kat">Kategori</label><select id="d-kat"></select></div></div>
-  <details id="rekap"><summary>Rekap per kategori</summary><ul id="r-isi"></ul></details><p class="redup" id="d-jml" role="status"></p><ul id="daftar"></ul><button type="button" class="tipis" id="d-lagi" hidden>Tampilkan lebih banyak</button></section>
+  <details id="rekap"><summary>Rekap per kategori</summary><ul id="r-isi"></ul></details><p class="redup" id="d-jml" role="status"></p><ul id="daftar"></ul><button type="button" class="tipis" id="d-lagi" hidden>Tampilkan lebih banyak</button><div id="d-uji" hidden><h3>Selesai uji coba?</h3><p class="redup">Kosongkan daftar hadir supaya siap dipakai saat acara. Daftar undangan tetap ada.</p><button type="button" class="tipis bahaya" id="kosongkan">Hapus semua catatan</button></div></section>
 </div>
 </main>
 <dialog id="dlg" aria-labelledby="dlg-j"><form id="f-ubah"><h2 id="dlg-j">Ubah catatan</h2><label for="u-nama">Nama tamu</label><input id="u-nama" maxlength="100" required><label for="u-kat">Kategori</label><input id="u-kat" maxlength="40" list="dk" required><datalist id="dk"></datalist><label for="u-jml">Jumlah hadir</label><input id="u-jml" type="number" min="1" max="99" required><div class="baris kiri"><button class="utama">Simpan</button><button type="button" class="tipis" id="u-batal">Batal</button></div></form></dialog>
+<dialog id="dlg-h" aria-labelledby="dlg-hj"><form id="f-hapus"><h2 id="dlg-hj">Hapus semua catatan?</h2><p id="h-info"></p><label for="h-kata">Ketik HAPUS untuk melanjutkan</label><input id="h-kata" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="baris kiri"><button class="utama merah" id="h-ya" disabled>Hapus semua</button><button type="button" class="tipis" id="h-batal">Batal</button></div></form></dialog>
 <div id="kabar" role="status" hidden><span></span><button type="button">Urungkan</button></div>
 <script src="sambung.js"></script><script src="data.js"></script><script src="pdf.js"></script><script src="app.js"></script>
 </body></html>

@@ -93,14 +93,14 @@ const gambar=()=>{const h=hadir(),n=x=>x.toLocaleString('id-ID');$('n-orang').te
  daftar();status()};
 const daftar=()=>{const b=document.querySelector('[name=tab]:checked').value==='belum',q=norma($('d-cari').value),k=$('d-kat').value;
  const l=(b?undangan.filter(g=>!ada(g.id)):hadir()).filter(r=>(!q||norma(r.nama).includes(q))&&(!k||(k==='*'?!KAT.includes(r.kategori):r.kategori===k)));
- $('d-jml').textContent=b?`${l.length} undangan belum datang`:`${l.length} nama, ${l.reduce((s,r)=>s+r.jumlah,0)} orang`;$('d-lagi').hidden=l.length<=batas;
+ $('d-jml').textContent=b?`${l.length} undangan belum datang`:`${l.length} nama, ${l.reduce((s,r)=>s+r.jumlah,0)} orang`;$('d-lagi').hidden=l.length<=batas;$('d-uji').hidden=b||!hadir().length;
  $('daftar').replaceChildren(...l.slice(0,batas).map(r=>el('li',{},el('span',{className:'i'},el('b',{textContent:r.nama}),el('small',{textContent:b?[r.kategori,r.ket].filter(Boolean).join(' · '):`${r.kategori} · ${jam(r.waktu)}`})),
   ...(b?[el('span',{className:'ak'},el('button',{type:'button',textContent:'Catat hadir',onclick:()=>{ke('catat');keLangkah2(r)}}))]:[el('span',{className:'o',textContent:`${r.jumlah} orang`}),el('span',{className:'ak'},el('button',{type:'button',textContent:'Ubah','aria-label':'Ubah '+r.nama,onclick:()=>ubah(r.id)}),el('button',{type:'button',textContent:'Hapus','aria-label':'Hapus '+r.nama,onclick:()=>{const d={...r};taruh({...r,hapus:true});kabar(`Catatan ${r.nama} dihapus.`,()=>taruh(d))}}))]))))};
 $('d-cari').oninput=$('d-kat').onchange=$('tab').onchange=()=>{batas=80;daftar()};$('d-lagi').onclick=()=>{batas+=80;daftar()};
 let uid;const ubah=id=>{const r=C.get(id);uid=id;$('u-nama').value=r.nama;$('u-nama').readOnly=id[0]==='g';$('u-kat').value=r.kategori;$('u-jml').value=r.jumlah;$('dlg').showModal()};
 $('u-batal').onclick=()=>$('dlg').close();$('f-ubah').onsubmit=e=>{e.preventDefault();taruh({...C.get(uid),nama:$('u-nama').value.trim()||C.get(uid).nama,kategori:$('u-kat').value.trim(),jumlah:Math.max(1,Math.round(+$('u-jml').value)||1)});$('dlg').close();kabar('Perubahan tersimpan.')};
 const ke=v=>{for(const x of['catat','daftar'])$('v-'+x).hidden=x!==v;document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{ke(b.dataset.v);if(b.dataset.v==='catat')keLangkah1()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{$('kabar').hidden=true;ke(b.dataset.v);if(b.dataset.v==='catat')keLangkah1()});
 let tk;const kabar=(t,urung)=>{const k=$('kabar');k.firstChild.textContent=t;k.lastChild.hidden=!urung;k.lastChild.onclick=()=>{k.hidden=true;urung()};k.hidden=false;clearTimeout(tk);tk=setTimeout(()=>k.hidden=true,7000)};
 
 /* ---------- unduh ---------- */
@@ -115,6 +115,11 @@ $('pdf').onclick=()=>{const h=hadir().reverse(),n=x=>x.toLocaleString('id-ID');i
   bagian:[{judul:'Daftar hadir',baris:h.map((r,i)=>[i+1,r.nama,r.kategori,r.jumlah])},{judul:'Rekap per kategori',kolom:[{n:'Kategori',w:300},{n:'Nama tercatat',w:105.64,rata:1},{n:'Jumlah hadir',w:105.64,rata:1}],baris:[...K].sort((a,b)=>b[1][1]-a[1][1]).map(([k,[t,o]])=>[k,t,o])}],
   kaki:`Diekspor ${w.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})} pukul ${jam(w)}`});
  const a=el('a',{href:URL.createObjectURL(f),download:'Buku Tamu Digital Ozim & Nabilah.pdf'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);kabar(`PDF berisi ${n(h.length)} nama terunduh.`)};
+/* ---------- kosongkan setelah uji coba ---------- */
+$('kosongkan').onclick=()=>{const h=hadir();$('h-info').textContent=`${h.length} nama (${h.reduce((s,r)=>s+r.jumlah,0)} orang) akan dihapus dari semua perangkat petugas dan dari spreadsheet.`;$('h-kata').value='';$('h-ya').disabled=true;$('dlg-h').showModal()};
+$('h-kata').oninput=()=>{$('h-ya').disabled=$('h-kata').value.trim().toUpperCase()!=='HAPUS'};$('h-batal').onclick=()=>$('dlg-h').close();
+$('f-hapus').onsubmit=e=>{e.preventDefault();if($('h-ya').disabled)return;$('dlg-h').close();muatTab();const d=hadir(),set=h=>{for(const r of d)C.set(r.id,{...r,hapus:h,ubah:Math.max(Date.now(),(C.get(r.id)?.ubah||0)+1),b:true});simpan();gambar();sinkron()};set(true);kabar(`${d.length} catatan dihapus.`,()=>set(false))};
+
 /* ---------- mulai ---------- */
 const mulai=async()=>{const h=new URLSearchParams(location.hash.slice(1));if(location.hash)history.replaceState(null,'',location.pathname);
  for(const k of[h.get('k'),bacaLokal('on-kode')])if(k)try{await masuk(k);return}catch{}};

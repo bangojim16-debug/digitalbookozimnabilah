@@ -38,6 +38,8 @@ function doPost(e) {
                r.hapus ? 'Dihapus' : 'Hadir', teks_(r.id, 40), Number(r.waktu), Number(r.ubah)];
       if (i === undefined) { i = isi.length; letak[r.id] = i; isi.push(b); } else { isi[i] = b; }
       s.getRange(i + 2, 1, 1, KOLOM.length).setValues([b]);
+      // Baris yang dihapus di website disembunyikan, bukan dibuang, supaya perangkat lain ikut tahu.
+      if (r.hapus) s.hideRows(i + 2); else s.showRows(i + 2);
     });
     SpreadsheetApp.flush();
     var bersih = function (v) { return String(v).replace(/^'/, ''); };
