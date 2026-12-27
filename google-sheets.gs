@@ -1,10 +1,15 @@
+/** @OnlyCurrentDoc */
 // Buku tamu Ozim & Nabilah: menyatukan catatan dari semua perangkat petugas.
 // Tempel di Apps Script milik spreadsheet, lalu terapkan sebagai aplikasi web (akses: Siapa saja).
 var KOLOM = ['Nama', 'Kategori', 'Jumlah hadir', 'Jam', 'Status', 'id', 'waktu', 'ubah'];
 
 function lembar_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var s = ss.getSheetByName('Kehadiran') || ss.insertSheet('Kehadiran');
+  var s = ss.getSheetByName('Kehadiran');
+  if (!s) {
+    var awal = ss.getSheets()[0];
+    s = awal.getLastRow() === 0 ? awal.setName('Kehadiran') : ss.insertSheet('Kehadiran');
+  }
   if (s.getLastRow() === 0) {
     s.getRange(1, 1, 1, KOLOM.length).setValues([KOLOM]).setFontWeight('bold');
     s.setFrozenRows(1);

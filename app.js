@@ -6,13 +6,14 @@ const simpanLokal=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.se
 const bacaLokal=k=>{try{return localStorage.getItem(k)}catch{return null}};
 
 /* ---------- membuka daftar undangan (terenkripsi) ---------- */
-let undangan=[],kode='',url='';
+let undangan=[],kode='',url='',bawaan=null;
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const buka=async k=>{const bahan=await crypto.subtle.importKey('raw',new TextEncoder().encode(k),'PBKDF2',false,['deriveKey']);
- const kunci=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(DATA.salt),iterations:DATA.iter,hash:'SHA-256'},bahan,{name:'AES-GCM',length:256},false,['decrypt']);
- return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(DATA.iv)},kunci,b64(DATA.isi))))};
+const buka=async(k,D)=>{const bahan=await crypto.subtle.importKey('raw',new TextEncoder().encode(k),'PBKDF2',false,['deriveKey']);
+ const kunci=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(D.salt),iterations:D.iter,hash:'SHA-256'},bahan,{name:'AES-GCM',length:256},false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(D.iv)},kunci,b64(D.isi))))};
 const rapikan=k=>k.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
-const masuk=async k=>{const d=await buka(rapikan(k));kode=rapikan(k);simpanLokal('on-kode',kode);
+const masuk=async k=>{const d=await buka(rapikan(k),DATA);try{bawaan=await buka(rapikan(k),SAMBUNG)}catch{}
+ if(!url&&bawaan&&bacaLokal('on-url')!=='putus')url=bawaan.url;kode=rapikan(k);simpanLokal('on-kode',kode);
  undangan=d.isi.split('\n').map((b,i)=>{const[nama,k,t]=b.split('|'),ket=d.ket[t]||'';return{id:'g'+(i+1),nama,kategori:d.kat[k],ket,cari:norma(nama+' '+ket)}});
  document.body.classList.remove('kunci');$('v-kunci').hidden=true;$('kerja').hidden=false;gambar();sinkron();if(matchMedia('(min-width:900px)').matches)$('cari').focus()};
 $('f-kunci').onsubmit=async e=>{e.preventDefault();$('k-salah').hidden=true;try{await masuk($('kode').value)}catch{$('k-salah').textContent=self.crypto?.subtle?'Kode tidak cocok. Periksa lagi huruf dan angkanya.':'Peramban ini terlalu lama. Perbarui Chrome atau Safari, lalu coba lagi.';$('k-salah').hidden=false}};
@@ -45,7 +46,7 @@ const status=()=>{const n=[...C.values()].filter(r=>r.b).length,s=$('status');s.
  else if(akhir==='gagal'){s.textContent=n?`${n} catatan menunggu internet`:'Belum tersambung ke Google Sheets';s.className='awas'}
  else s.textContent=n||!akhir?'Mengirim…':'Tersinkron';
  $('s-info').textContent=url?'Tersambung. Semua perangkat yang memakai tautan petugas melihat catatan yang sama, dan datanya masuk ke spreadsheet Anda.':'Saat ini catatan hanya tersimpan di perangkat ini. Jika petugas memakai lebih dari satu perangkat, sambungkan ke Google Sheets supaya datanya menyatu.';
- $('s-putus').hidden=!url};
+ $('s-putus').hidden=!url;const x=!!bawaan&&url===bawaan.url;$('s-buka').hidden=!x;if(x)$('s-buka').href=bawaan.sheet;$('s-cara').hidden=x;$('s-pakai').hidden=!bawaan||x;if(document.activeElement!==$('s-url'))$('s-url').value=url};
 
 /* ---------- pencarian ---------- */
 let pilih=-1,opsi=[];
@@ -120,11 +121,12 @@ $('pdf').onclick=()=>{const h=hadir().reverse(),n=x=>x.toLocaleString('id-ID');i
  const a=el('a',{href:URL.createObjectURL(f),download:'Buku Tamu Digital Ozim & Nabilah.pdf'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);kabar(`PDF berisi ${n(h.length)} nama terunduh.`)};
 $('f-sambung').onsubmit=async e=>{e.preventDefault();const u=$('s-url').value.trim();$('s-salah').hidden=true;if(!POLA.test(u)){$('s-salah').textContent='Tautannya harus berawalan https://script.google.com/macros/s/ dan berakhiran /exec.';$('s-salah').hidden=false;return}
  const lama=url;url=u;for(const r of C.values())r.b=true;while(jalan)await new Promise(r=>setTimeout(r,200));await sinkron();
- if(akhir!=='ok'){url=lama;$('s-salah').textContent='Belum tersambung. Pastikan aksesnya "Siapa saja" dan internet menyala.';$('s-salah').hidden=false;status();return}simpanLokal('on-url',u);kabar('Tersambung ke Google Sheets.');status()};
-$('s-putus').onclick=()=>{url='';akhir='';simpanLokal('on-url',null);$('s-url').value='';status()};
+ if(akhir!=='ok'){url=lama;$('s-salah').textContent='Belum tersambung. Pastikan aksesnya "Siapa saja" dan internet menyala.';$('s-salah').hidden=false;status();return}simpanLokal('on-url',u===bawaan?.url?null:u);kabar('Tersambung ke Google Sheets.');status()};
+$('s-putus').onclick=()=>{url='';akhir='';simpanLokal('on-url','putus');$('s-url').value='';status()};
+$('s-pakai').onclick=()=>{url=bawaan.url;simpanLokal('on-url',null);for(const r of C.values())r.b=true;simpan();status();sinkron()};
 const salin=async(t,p)=>{try{await navigator.clipboard.writeText(t);kabar(p)}catch{const x=el('textarea',{value:t});document.body.append(x);x.select();const b=document.execCommand('copy');x.remove();kabar(b?p:'Tidak bisa menyalin di peramban ini.')}};
 $('salin-kode').onclick=async()=>{try{salin(await(await fetch('google-sheets.gs')).text(),'Kode tersalin.')}catch{kabar('Kode belum bisa diambil. Periksa internet.')}};
-$('salin-tautan').onclick=()=>salin(location.origin+location.pathname+'#k='+kode+(url?'&s='+encodeURIComponent(url):''),'Tautan petugas tersalin.');
+$('salin-tautan').onclick=()=>salin(location.origin+location.pathname+'#k='+kode+(url&&url!==bawaan?.url?'&s='+encodeURIComponent(url):''),'Tautan petugas tersalin.');
 let yakin;const batalKosong=()=>{clearTimeout(yakin);yakin=0;$('kosongkan').textContent='Kosongkan catatan kehadiran'};
 $('kosongkan').onclick=()=>{const n=hadir().length;if(!n)return kabar('Belum ada catatan.');if(!yakin){$('kosongkan').textContent=`Ketuk sekali lagi untuk menghapus ${n} catatan`;yakin=setTimeout(batalKosong,6000);return}
  const d=hadir(),w=Date.now(),set=h=>{for(const r of d)C.set(r.id,{...r,hapus:h,ubah:Math.max(Date.now(),C.get(r.id).ubah+1),b:true});simpan();gambar();sinkron()};batalKosong();set(true);kabar(`${n} catatan dihapus.`,()=>set(false))};

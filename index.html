@@ -45,9 +45,9 @@
   <details id="rekap"><summary>Rekap per kategori</summary><ul id="r-isi"></ul></details><p class="redup" id="d-jml" role="status"></p><ul id="daftar"></ul><button type="button" class="tipis" id="d-lagi" hidden>Tampilkan lebih banyak</button></section>
 
  <section id="v-atur" hidden><h2>Pengaturan</h2>
-  <h3>Pakai di beberapa perangkat</h3><p id="s-info"></p>
-  <form id="f-sambung"><label for="s-url">Tautan aplikasi web Google Sheets</label><input id="s-url" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><p class="salah" id="s-salah" role="alert" hidden></p><div class="baris kiri"><button class="utama">Sambungkan</button><button type="button" class="tipis" id="s-putus" hidden>Putuskan</button></div></form>
-  <details><summary>Cara menyiapkan Google Sheets (sekali saja, sekitar 5 menit)</summary><ol>
+  <h3>Google Sheets</h3><p id="s-info"></p><p><a id="s-buka" target="_blank" rel="noopener" hidden>Buka spreadsheet</a></p>
+  <form id="f-sambung"><label for="s-url">Tautan aplikasi web Google Sheets</label><input id="s-url" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><p class="salah" id="s-salah" role="alert" hidden></p><div class="baris kiri"><button class="utama">Sambungkan</button><button type="button" class="tipis" id="s-putus" hidden>Putuskan</button><button type="button" class="tipis" id="s-pakai" hidden>Pakai spreadsheet Ozim &amp; Nabilah</button></div></form>
+  <details id="s-cara"><summary>Cara menyiapkan Google Sheets (sekali saja, sekitar 5 menit)</summary><ol>
    <li>Buka <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> untuk membuat spreadsheet baru, lalu beri nama.</li>
    <li>Pilih menu Ekstensi, lalu Apps Script. Hapus isi yang ada.</li>
    <li><button type="button" class="tipis" id="salin-kode">Salin kode</button> lalu tempel di sana dan simpan.</li>
@@ -59,5 +59,5 @@
 </main>
 <dialog id="dlg" aria-labelledby="dlg-j"><form id="f-ubah"><h2 id="dlg-j">Ubah catatan</h2><label for="u-nama">Nama tamu</label><input id="u-nama" maxlength="100" required><label for="u-kat">Kategori</label><input id="u-kat" maxlength="40" list="dk" required><datalist id="dk"></datalist><label for="u-jml">Jumlah hadir</label><input id="u-jml" type="number" min="1" max="99" required><div class="baris kiri"><button class="utama">Simpan</button><button type="button" class="tipis" id="u-batal">Batal</button></div></form></dialog>
 <div id="kabar" role="status" hidden><span></span><button type="button">Urungkan</button></div>
-<script src="data.js"></script><script src="pdf.js"></script><script src="app.js"></script>
+<script src="sambung.js"></script><script src="data.js"></script><script src="pdf.js"></script><script src="app.js"></script>
 </body></html>
