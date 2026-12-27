@@ -62,3 +62,4 @@ body{display:block}#sampul{position:relative;height:auto;padding:22px 0 14px;gap
 body:not(.kunci) #sampul{padding-top:70px}#pdf{position:absolute;top:12px;right:12px;z-index:2}
 #daftar li{flex-wrap:wrap}#daftar .i{flex-basis:60%}#daftar .ak{margin-left:auto}}
 @media(max-width:480px){.saring{grid-template-columns:minmax(0,1fr)}.angka{font-size:15px;gap:10px}}
+@media(min-width:900px){.atas{position:absolute;top:24px;right:32px;margin:0}#kerja{padding-top:52px}}
